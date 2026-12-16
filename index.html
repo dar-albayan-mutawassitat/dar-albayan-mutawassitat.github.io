@@ -47,6 +47,7 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
 .motif{width:min(260px,60vw);justify-self:center}
 .logo{width:min(220px,50vw);height:auto;opacity:.9}
 @media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:28px 40px}.motif{width:120px;order:-1}}
+@media(max-width:600px){.cover h1 span{font-size:7.8vw;white-space:nowrap}.motto{font-size:3.95vw;white-space:nowrap}}
 .toc{position:sticky;top:0;z-index:3;background:var(--deep);border-bottom:1px solid var(--line)}
 .toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
 .toc a{flex:none;color:var(--main);text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:500;font-size:15px}
@@ -145,4 +146,5 @@ function show(){const id=location.hash.slice(1),s=document.getElementById(id),ok
 secs.forEach(x=>x.insertAdjacentHTML('beforeend','<a class="close" href="#top">إخفاء القسم والعودة إلى المحتويات</a>'));
 addEventListener('hashchange',show);show();}
 </script>
+<script>(function(){function fit(){if(innerWidth>600)return;document.querySelectorAll('.cover h1 span,.motto').forEach(function(e){e.style.fontSize='';var w=e.parentNode.clientWidth||e.clientWidth,r=document.createRange();r.selectNodeContents(e);var t=r.getBoundingClientRect().width;if(t>e.clientWidth){e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*e.clientWidth/t*0.97)+'px'}})}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);fit()})();</script>
 </body></html>
