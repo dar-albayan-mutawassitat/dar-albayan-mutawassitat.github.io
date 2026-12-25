@@ -27,14 +27,30 @@ ring('mr',[[[...'ءبتثجحخدذرزسشصض'],43.5],[[...'طظعغفقكلم
 const MG=['2','4,5','2,4,6','6'],ML=['حركتان','٤ أو ٥','٢ أو ٤ أو ٦','٦ حركات'];
 function md(g){stop();$('dg').innerHTML=ML.map((t,i)=>`<button type="button" data-mg="${i}" aria-pressed="${i===g}">${t}</button>`).join('');const L=MD.filter(d=>d[1].join()===MG[g]);$('dc').innerHTML=L.map(d=>`<article><h4>${d[0]}</h4><div class="hk" role="img" aria-label="${ML[g]}${g===1||g===2?' حركات':''}">${d[1].map(h=>`<span>${'<i></i>'.repeat(h)}</span>`).join('<u>أو</u>')}</div><p>${d[2]}${d[8]&&d[8].length<30?' '+d[8]:''}</p>${row([d[3].map((w,i)=>i===d[4]?rd(w):w).join(' '),d[5],d[6],d[7]])}</article>`).join('');$('dw').textContent=L.map(d=>d[8]).filter(x=>x.length>=30).join(' ')}
 $('dg').onclick=e=>{const g=e.target.dataset.mg;if(g)md(+g)};md(0);
-/* الاختبار القصير */
+/* الاختبار القصير: ٥ أسئلة للنون، ثم ٥ للميم، ثم ٥ للمدود */
 const W=l=>['بعد النون حرف حلقي.',`بعد النون حرف «${l}»، وتُدغم فيه النون مع الغنة.`,`بعد النون حرف «${l}»، وتُدغم النون في اللام والراء بغير غنة.`,'بعد النون باء، فتُقلب ميمًا.',`بعد النون حرف «${l}»، وهو من حروف الإخفاء.`];
-let zi=0,zs=0,zl=[],end=false;const zu=new Set();
-const deal=()=>{const o=[],c={};while(o.length<5){const h=Math.floor(Math.random()*5);if((c[h]||0)>1)continue;c[h]=(c[h]||0)+1;const f=u=>QZ.map((q,i)=>i).filter(i=>QZ[i][1]===h&&!o.includes(i)&&!(u&&zu.has(i)));let p=f(1);if(!p.length){QZ.forEach((q,i)=>q[1]===h&&zu.delete(i));p=f(0)}const i=p[Math.floor(Math.random()*p.length)];zu.add(i);o.push(i)}return o};
-function zq(){const q=QZ[zl[zi]];end=false;$('zn').textContent=n(zi+1)+' من '+n(5);$('zq').innerHTML=`ما حكم النون في قوله تعالى: <span class="aq">﴿${q[0]}﴾</span>؟`;$('zo').innerHTML=R.map((x,i)=>`<button type="button" data-z="${i}">${x[0]}</button>`).join('');$('zf').textContent='';$('zf').className='';$('zx').hidden=true}
-function zstart(){zi=zs=0;zl=deal();zq()}
-$('zo').onclick=e=>{const v=e.target.dataset.z;if(v==null||!$('zx').hidden)return;const q=QZ[zl[zi]],ok=+v===q[1];zs+=ok;$('zo').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q[1])b.className='ok';else if(i==v)b.className='no'});$('zf').className=ok?'g':'b';$('zf').textContent=(ok?'صحيح. ':'الصحيح: '+R[q[1]][0]+'. ')+W(q[2])[q[1]]+' (سورة '+q[3]+'، الآية '+q[4]+')';zi++;$('zx').textContent=zi<5?'السؤال التالي':'عرض النتيجة';$('zx').hidden=false};
-$('zx').onclick=()=>{if(end)return zstart();if(zi<5)return zq();end=true;$('zn').textContent='';$('zq').innerHTML=`<strong>نتيجتك ${n(zs)} من ${n(5)}</strong>`;$('zo').innerHTML='';$('zf').className='';$('zf').textContent=zs===5?'أحسنتِ، إجاباتك كلها صحيحة.':zs>=3?'أحسنتِ، وراجعي ما أخطأتِ فيه في الدائرة.':'راجعي الدائرة ثم أعيدي المحاولة.';$('zx').textContent='أسئلة جديدة'};zstart();
+const WM=l=>['بعد الميم الساكنة باء، فتُخفى الميم مع الغنة.','بعد الميم الساكنة ميم، فتُدغم فيها وتصيران ميمًا مشددة مع الغنة.',`بعد الميم الساكنة حرف «${l}»، فتُظهر الميم.`];
+const QM=Object.entries(MM).map(([l,[q,,s,a]])=>[q,l==='ب'?0:l==='م'?1:2,l,s,a]).concat([['تَرۡمِيهِم بِحِجَارَةࣲ',0,'ب','الفيل','٤'],['إِنَّ رَبَّهُم بِهِمۡ',0,'ب','العاديات','١١'],['أَطۡعَمَهُم مِّن جُوعࣲ',1,'م','قريش','٤'],['وَءَامَنَهُم مِّنۡ خَوۡفِۭ',1,'م','قريش','٤']]);
+const ZP=[['n','النون',QZ,R],['m','الميم',QM,MR],['d','المدود',MD,null]];
+let zi=0,zl=[],zs={},end=false,zo=[];const zu={n:new Set(),m:new Set(),d:new Set()};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function dealCat(key,P,k){const o=[],c={},U=zu[key];let g=0;while(o.length<5&&g++<500){const h=Math.floor(Math.random()*k);if((c[h]||0)>1)continue;const f=u=>P.map((q,i)=>i).filter(i=>P[i][1]===h&&!o.includes(i)&&!(u&&U.has(i)));let p=f(1);if(!p.length){P.forEach((q,i)=>q[1]===h&&U.delete(i));p=f(0)}if(!p.length)continue;c[h]=(c[h]||0)+1;const i=rnd(p);U.add(i);o.push(i)}return o}
+function dealMadd(){const U=zu.d;let p=MD.map((q,i)=>i).filter(i=>!U.has(i));if(p.length<5){U.clear();p=MD.map((q,i)=>i)}const o=shuf(p).slice(0,5);o.forEach(i=>U.add(i));return o}
+const deal=()=>[...dealCat('n',QZ,5).map(i=>['n',i]),...dealCat('m',QM,3).map(i=>['m',i]),...dealMadd().map(i=>['d',i])];
+function zq(){const [p,i]=zl[zi],P=ZP.find(x=>x[0]===p);end=false;$('zt').textContent='اختبار التجويد: '+P[1];$('zn').textContent=n(zi%5+1)+' من '+n(5);
+  if(p==='d'){const q=MD[i];$('zq').innerHTML=`ما نوع المد في الكلمة الملوّنة؟ <span class="aq">﴿${z(q[3].map((w,j)=>j===q[4]?rd(w):w).join(' '))}﴾</span>`;zo=shuf([i,...shuf(MD.map((x,j)=>j).filter(j=>j!==i)).slice(0,3)]);$('zo').innerHTML=zo.map((j,k)=>`<button type="button" data-z="${k}">${MD[j][0]}</button>`).join('')}
+  else{const q=P[2][i];$('zq').innerHTML=`ما حكم ${p==='n'?'النون':'الميم'} في قوله تعالى: <span class="aq">﴿${q[0]}﴾</span>؟`;zo=P[3].map((x,j)=>j);$('zo').innerHTML=P[3].map((x,k)=>`<button type="button" data-z="${k}">${x[0]}</button>`).join('')}
+  $('zf').textContent='';$('zf').className='';$('zx').hidden=true}
+function zstart(){zi=0;zs={n:0,m:0,d:0};zl=deal();zq()}
+$('zo').onclick=e=>{const v=e.target.dataset.z;if(v==null||!$('zx').hidden)return;const [p,i]=zl[zi];let right,txt;
+  if(p==='d'){const q=MD[i];right=zo.indexOf(i);txt=MD[i][0]+': '+q[2]+(q[8]?' '+q[8]:'')+' (سورة '+q[6]+'، الآية '+q[7]+')'}
+  else{const q=(p==='n'?QZ:QM)[i],L=p==='n'?R:MR;right=q[1];txt=L[q[1]][0]+'. '+(p==='n'?W:WM)(q[2])[q[1]]+' (سورة '+q[3]+'، الآية '+q[4]+')'}
+  const ok=+v===right;zs[p]+=ok;$('zo').querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(k===right)b.className='ok';else if(k==v)b.className='no'});$('zf').className=ok?'g':'b';$('zf').textContent=(ok?'صحيح. ':'الصحيح: ')+txt;zi++;
+  $('zx').textContent=zi>=15?'عرض النتيجة':zi%5===0?'إلى أسئلة '+ZP[zi/5][1]:'السؤال التالي';$('zx').hidden=false};
+$('zx').onclick=()=>{if(end)return zstart();if(zi<15)return zq();end=true;const t=zs.n+zs.m+zs.d;$('zt').textContent='نتيجة اختبار التجويد';$('zn').textContent='';
+  $('zq').innerHTML=`<strong>مجموعك ${n(t)} من ${n(15)}</strong><br>${ZP.map(([k,nm])=>`${nm}: ${n(zs[k])} من ${n(5)}`).join(' · ')}`;$('zo').innerHTML='';$('zf').className='';
+  const weak=ZP.filter(([k])=>zs[k]<4).map(x=>x[1]);$('zf').textContent=t===15?'أحسنتِ، إجاباتك كلها صحيحة.':!weak.length?'أحسنتِ، وراجعي ما أخطأتِ فيه.':(t>=10?'أحسنتِ، وراجعي ':'راجعي ')+weak.join(' و')+' ثم أعيدي المحاولة.';$('zx').textContent='اختبار جديد'};zstart();
 /* المتشابهات */
 let xi=0,xh=0;function mu(i,h=0){xi=(i+MS.length)%MS.length;xh=h;const [t,l]=MS[xi];$('xt').textContent=t;$('xn').textContent=n(xi+1)+' من '+n(MS.length);$('xl').innerHTML=l.map(([s,a,w,k])=>`<div class="xv"><small>سورة ${s}، الآية ${a}</small><p class="aq">﴿${z(w.map((x,j)=>k.includes(j)?(h?'<span class="xx">……</span>':rd(x)):x).join(' '))}﴾</p></div>`).join('');$('xh').textContent=h?'أظهري الفرق':'أخفي الفرق واختبري حفظك'}
 $('xh').onclick=()=>mu(xi,1-xh);$('xp').onclick=()=>mu(xi-1,xh);$('xx').onclick=()=>mu(xi+1,xh);mu(0);
